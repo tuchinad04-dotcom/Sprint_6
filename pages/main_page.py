@@ -1,44 +1,35 @@
-from selenium.webdriver.common.by import By
+from data import URL
 from pages.base_page import BasePage
+from locators.main_page_locators import MainPageLocators
 
 
 class MainPage(BasePage):
-    URL = "https://qa-scooter.praktikum-services.ru/"
-
-    # Кнопки различаются положением на странице.
-    ORDER_BUTTON_TOP = (By.XPATH, "(//button[normalize-space()='Заказать'])[1]")
-    ORDER_BUTTON_BOTTOM = (By.XPATH, "(//button[normalize-space()='Заказать'])[last()]")
 
     def open(self):
-        self.driver.get(self.URL)
+        self.open_url(URL)
 
     def click_order(self, locator):
         self.click(locator)
 
-    @staticmethod
-    def faq_question(number):
-        return (By.ID, f"accordion__heading-{number}")
-
-    @staticmethod
-    def faq_answer(number):
-        return (By.ID, f"accordion__panel-{number}")
-
     def click_faq_question(self, number):
-        self.click(self.faq_question(number))
+        self.click(MainPageLocators.faq_question(number))
 
     def get_faq_answer(self, number):
-        return self.wait_visible(self.faq_answer(number)).text
+        return self.get_text(
+            MainPageLocators.faq_answer(number)
+        )
 
     def click_scooter_logo(self):
-        # При необходимости уточни селектор через DevTools.
-        self.click((By.CSS_SELECTOR, "a.Header_LogoScooter__"))
+        self.click(MainPageLocators.SCOOTER_LOGO)
 
     def click_yandex_logo(self):
-        # При необходимости уточни селектор через DevTools.
-        self.click((By.CSS_SELECTOR, "a.Header_LogoYandex__"))
+        self.click(MainPageLocators.YANDEX_LOGO)
+
     def close_cookie_banner(self):
-        cookie_button = self.driver.find_element(
-        By.ID,
-        "rcc-confirm-button"
-    )
-        cookie_button.click()
+        self.click(MainPageLocators.COOKIE_BUTTON)
+    def get_current_url(self):
+        return self.driver.current_url
+    def get_window_handles(self):
+        return self.driver.window_handles
+    def switch_to_window(self, window_handle):
+        self.driver.switch_to.window(window_handle)
