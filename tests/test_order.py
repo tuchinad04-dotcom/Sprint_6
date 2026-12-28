@@ -5,9 +5,6 @@ from data import ORDER_DATA, URL
 from pages.main_page import MainPage
 from locators.main_page_locators import MainPageLocators
 from pages.order_page import OrderPage
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-
 
 @pytest.mark.parametrize(
     "entry_button",
@@ -69,23 +66,14 @@ def test_yandex_logo_opens_dzen_in_new_tab(driver):
         main_page.close_cookie_banner()
 
     with allure.step("Запомнить исходную вкладку"):
-        original_window = driver.current_window_handle
+        original_window = main_page.get_current_window_handle()
 
     with allure.step("Нажать на логотип Яндекса"):
         main_page.click_yandex_logo()
 
     with allure.step("Переключиться на новую вкладку"):
-        WebDriverWait(driver, 10).until(
-            EC.number_of_windows_to_be(2)
-        )
-        new_window = [
-            window for window in main_page.get_window_handles()
-            if window != original_window
-        ][0]
-        main_page.switch_to_window(new_window)
+        main_page.switch_to_new_window(original_window)
 
     with allure.step("Проверить открытие главной страницы Дзена"):
-        WebDriverWait(driver, 15).until(
-            EC.url_contains("dzen.ru")
-        )
+        main_page.wait_for_url_contains("dzen.ru")
         assert "dzen.ru" in main_page.get_current_url()

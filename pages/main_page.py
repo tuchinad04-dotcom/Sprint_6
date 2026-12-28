@@ -27,9 +27,4 @@ class MainPage(BasePage):
 
     def close_cookie_banner(self):
         self.click(MainPageLocators.COOKIE_BUTTON)
-    def get_current_url(self):
-        return self.driver.current_url
-    def get_window_handles(self):
-        return self.driver.window_handles
-    def switch_to_window(self, window_handle):
-        self.driver.switch_to.window(window_handle)
+        

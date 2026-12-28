@@ -34,3 +34,30 @@ class BasePage:
 
     def get_text(self, locator):
         return self.wait_visible(locator).text
+    
+    def get_current_url(self):
+        return self.driver.current_url
+
+    def get_current_window_handle(self):
+        return self.driver.current_window_handle
+
+    def wait_for_window_count(self, count):
+        self.wait.until(
+            EC.number_of_windows_to_be(count)
+        )
+
+    def switch_to_new_window(self, original_window):
+        self.wait_for_window_count(2)
+
+        new_window = [
+            window for window in self.driver.window_handles
+            if window != original_window
+        ][0]
+
+        self.driver.switch_to.window(new_window)
+
+    def wait_for_url_contains(self, url_part):
+        self.wait.until(
+            EC.url_contains(url_part)
+        )
+        
